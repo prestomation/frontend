@@ -27,6 +27,7 @@ import {
   TodoListEntityFeature,
   createItem,
   deleteItems,
+  getTodoErrorMessage,
   updateItem,
 } from "../../data/todo";
 import { showConfirmationDialog } from "../../dialogs/generic/show-dialog-box";
@@ -396,8 +397,11 @@ class DialogTodoItemEditor extends DirtyStateProviderMixin<TodoItemFormState>()(
             : this._formatDate(this._due)
           : undefined,
       });
-    } catch (err: any) {
-      this._error = err ? err.message : "Unknown error";
+    } catch (err) {
+      this._error = getTodoErrorMessage(
+        err,
+        this.hass.localize("ui.common.unknown_error")
+      );
       return;
     } finally {
       this._submitting = false;
@@ -443,8 +447,11 @@ class DialogTodoItemEditor extends DirtyStateProviderMixin<TodoItemFormState>()(
           ? TodoItemStatus.Completed
           : TodoItemStatus.NeedsAction,
       });
-    } catch (err: any) {
-      this._error = err ? err.message : "Unknown error";
+    } catch (err) {
+      this._error = getTodoErrorMessage(
+        err,
+        this.hass.localize("ui.common.unknown_error")
+      );
       return;
     } finally {
       this._submitting = false;
@@ -473,8 +480,11 @@ class DialogTodoItemEditor extends DirtyStateProviderMixin<TodoItemFormState>()(
       await deleteItems(this.hass!.callService, this._params!.entity, [
         (entry as TodoItem).uid,
       ]);
-    } catch (err: any) {
-      this._error = err ? err.message : "Unknown error";
+    } catch (err) {
+      this._error = getTodoErrorMessage(
+        err,
+        this.hass.localize("ui.common.unknown_error")
+      );
       return;
     } finally {
       this._submitting = false;

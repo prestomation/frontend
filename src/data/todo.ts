@@ -1,6 +1,7 @@
 import type { Connection, HassEntityStates } from "home-assistant-js-websocket";
 import { computeDomain } from "../common/entity/compute_domain";
 import { stringCompare } from "../common/string/compare";
+import { getWsErrorMessage } from "../util/ws-error";
 import type {
   HomeAssistant,
   HomeAssistantFormatters,
@@ -90,6 +91,13 @@ export const subscribeItems = (
     type: "todo/item/subscribe",
     entity_id,
   });
+
+/**
+ * Message to show when a to-do service call fails. Falls back to the given
+ * text when the error has no message, so the user always sees an error text.
+ */
+export const getTodoErrorMessage = (err: unknown, fallback: string): string =>
+  getWsErrorMessage(err)?.trim() || fallback;
 
 export const updateItem = (
   callService: HomeAssistant["callService"],
